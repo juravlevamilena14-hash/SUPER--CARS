@@ -11,45 +11,62 @@ const images = [
     "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1000&q=80"
 ];
 
-const container = document.getElementById("cars");
+const container = document.getElementById("carsContainer");
 
 images.forEach((image) => {
 
     const card = document.createElement("div");
-    card.className = "car";
+
+    card.className = "car-card";
 
     card.innerHTML = `
-        <img src="${image}" alt="Supercar">
+        <img
+            class="car-image"
+            src="${image}"
+            alt="Supercar"
+        >
 
-        <div class="rating">
-            <p>Твоя оценка:</p>
+        <div class="car-info">
 
-            <div class="buttons">
-                ${Array.from({length: 10}, (_, i) => `
-                    <button data-rating="${i + 1}">
-                        ${i + 1}
-                    </button>
-                `).join("")}
+            <div class="rating-title">
+                Твоя оценка
             </div>
 
-            <div class="result">
+            <div class="rating-buttons">
+
+                ${Array.from(
+                    { length: 10 },
+                    (_, i) => `
+                        <button
+                            class="rating-btn"
+                            type="button"
+                            data-rating="${i + 1}">
+                            ${i + 1}
+                        </button>
+                    `
+                ).join("")}
+
+            </div>
+
+            <div class="user-rating">
                 Оценка не выбрана
             </div>
+
         </div>
     `;
 
-    const buttons = card.querySelectorAll("button");
-    const result = card.querySelector(".result");
+    const buttons = card.querySelectorAll(".rating-btn");
+    const result = card.querySelector(".user-rating");
 
     buttons.forEach((button) => {
 
         button.addEventListener("click", () => {
 
             buttons.forEach((item) => {
-                item.classList.remove("selected");
+                item.classList.remove("active");
             });
 
-            button.classList.add("selected");
+            button.classList.add("active");
 
             result.textContent =
                 `Твоя оценка: ${button.dataset.rating}/10`;
